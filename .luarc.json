@@ -1,0 +1,37 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+  "runtime": {
+    "version": "Lua 5.1",
+    "path": [
+      "?.lua",
+      "lib/?.lua",
+      "hooks/?.lua"
+    ]
+  },
+  "diagnostics": {
+    "disable": [
+      "duplicate-set-field"
+    ],
+    "unusedLocalExclude": [
+      "_*"
+    ],
+    "severity": {
+      "unused-local": "Warning",
+      "unused-function": "Warning",
+      "unused-vararg": "Warning",
+      "redefined-local": "Warning",
+      "undefined-global": "Error",
+      "lowercase-global": "Warning"
+    }
+  },
+  "workspace": {
+    "checkThirdParty": false,
+    "ignoreDir": [
+      ".git",
+      "dist"
+    ],
+    "library": [
+      "types"
+    ]
+  }
+}
