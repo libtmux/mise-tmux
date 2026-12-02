@@ -4,6 +4,12 @@ Notable changes to `mise-tmux`.
 
 ## Unreleased
 
+## 0.1.0 (2026-12-02)
+
+Initial release of `libtmux/mise-tmux`, a Lua 5.1 `mise` tool plugin for
+installing `tmux` releases, rolling previews, git refs, local patches, and
+local source checkouts on Linux and macOS.
+
 ### hooks
 
 - Add `mise` Lua 5.1 lifecycle hooks (`available`, `pre_install`,
