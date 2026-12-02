@@ -12,10 +12,21 @@ Apply the shared README shape with these plugin additions:
 
 - Open with the centered `<!-- libtmux-logo -->` block and link only live URLs
   that return HTTP 200 (never link private repos or unpublished registries).
-- State exact floors: minimum `mise` version, supported OS and architectures,
-  and build tools required only for source or git builds.
+- Keep the README tagline and GitHub repository description short and plain
+  (such as `mise tool plugin for tmux`): avoid colon-separated feature dumps
+  and checksum hype (`SHA-256-verified`, `verified source`). Checksum
+  verification is baseline hygiene, not hero marketing copy.
+- Put pre-1.0 status and the runtime floor in plain text rather than a
+  blockquote, and lead quickly into copy-pasteable install commands (`vfox:`,
+  `mise.toml`, `mise plugins install`, and `mise plugins update`).
+- Put source and git compiler dependencies in a dedicated requirements section
+  with per-OS install commands (`apt-get`, `dnf`, `xcode-select`, `brew`), not
+  ahead of `Quick start`.
 - Document every tool option with its exact TOML type, default, and effect
-  (including which options force a source build).
+  (including which options force a source build), without dumping internal
+  environment-variable resolution order.
+- Keep `What it leaves out` and platform support factual for users: never
+  narrate local development tests or defend against hypothetical reviewers.
 
 ## LuaCATS, comments, and errors
 
