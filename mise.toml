@@ -1,0 +1,54 @@
+[env]
+MISE_USE_VERSIONS_HOST = "0"
+
+[tools]
+actionlint = "latest"
+lua = "5.1.5"
+lua-language-server = "latest"
+shellcheck = "latest"
+stylua = "latest"
+
+[tasks.format]
+description = "Format Lua files with stylua"
+run = "stylua metadata.lua hooks/ lib/ types/ tests/"
+
+[tasks.lint]
+description = "Run format, Luacheck, LuaLS, shell, and workflow checks"
+run = """
+stylua --check metadata.lua hooks/ lib/ types/ tests/
+luacheck metadata.lua hooks/ lib/ tests/
+lua-language-server --configpath .luarc.json --check . --checklevel=Warning
+shellcheck tests/integration.sh
+actionlint .github/workflows/ci.yml
+"""
+
+[tasks.test-unit]
+description = "Inner loop: run offline Lua 5.1 unit tests"
+run = "lua tests/unit_test.lua"
+
+[tasks.check]
+description = "Mid loop: run offline lint, type checks, and unit tests"
+depends = ["lint", "test-unit"]
+
+[tasks.test-fast]
+description = "Outer fast lane: prebuilt, lock, packslip, and negative controls"
+run = "bash tests/integration.sh --fast"
+
+[tasks.test-integration]
+description = "Outer full loop: all prebuilt, source, patch, git, and local permutations"
+run = "bash tests/integration.sh"
+
+[tasks.pack]
+description = "Build portable plugin archive for packslip"
+run = """
+mkdir -p dist
+if git rev-parse --verify HEAD >/dev/null 2>&1; then
+  git archive --format=tar HEAD metadata.lua hooks lib LICENSE | gzip -n > dist/mise-tmux.tar.gz
+else
+  COPYFILE_DISABLE=1 tar -czf dist/mise-tmux.tar.gz metadata.lua hooks lib LICENSE
+fi
+"""
+
+[tasks.ci]
+description = "Run mid loop and full integration permutation suite"
+depends = ["check", "test-integration"]
