@@ -27,7 +27,7 @@ the [changelog](CHANGELOG.md) marks each break.
 
 ## Quick start
 
-Use the plugin directly with the `vfox:` backend:
+Use the plugin directly with the [`vfox:`](https://vfox.dev/) backend:
 
 ```console
 $ mise use vfox:libtmux/mise-tmux@3.8
