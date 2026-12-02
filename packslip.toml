@@ -1,0 +1,10 @@
+# The plugin is a portable Lua payload, not the tmux executable it installs.
+[[artifact]]
+path = "dist/mise-tmux.tar.gz"
+format = "tar.gz"
+portable = true
+bin = []
+
+[artifact.extensions.mise]
+plugin = "vfox"
+name = "tmux"
