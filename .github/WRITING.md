@@ -46,6 +46,13 @@ lowercase affected areas (`hooks`, `releases`, `build`, `packaging`, `docs`,
 `ci`). Mark breaking option or default changes with their migration in the same
 bullet.
 
+A final release entry explains the complete net user-facing delta since the
+previous final release, excluding prereleases (`alpha`, `beta`, `rc`). Fold
+intervening prerelease changes under the final release heading, remove
+superseded prerelease headings, drop prerelease-only churn, and never write a
+promotion stub. See
+[`libtmux/.github` `WRITING.md`](https://github.com/libtmux/.github/blob/main/WRITING.md#changelog-and-release-notes).
+
 Use `Scope(type[detail]): concise description` per the organization guide.
 Typical scopes are `PreInstall`, `PostInstall`, `releases`, `build`, `docs`,
 `tests`, and `ci`.
